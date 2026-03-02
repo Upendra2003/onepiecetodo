@@ -1,0 +1,230 @@
+#:import ProgressBar kivy.uix.progressbar.ProgressBar
+
+# ── Home / Bounty Board Screen ───────────────────────────────────────────────
+<HomeScreen>:
+    FloatLayout:
+
+        # ── Parchment background ─────────────────────────────────────────────
+        canvas.before:
+            Color:
+                rgba: 0.957, 0.898, 0.776, 1      # warm parchment #F4E5C6
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ── Pirate mascot (top-left) ─────────────────────────────────────────
+        Image:
+            source: "assets/characters/top_pirate1.png"
+            size_hint: None, None
+            size: 110, 110
+            pos_hint: {"left": 0, "top": 1}
+            allow_stretch: True
+            keep_ratio: True
+
+        # ── "Bounty Board" title ──────────────────────────────────────────────
+        Label:
+            text: "Bounty Board"
+            font_size: 26
+            bold: True
+            color: 0.35, 0.14, 0.02, 1
+            size_hint: 1, None
+            height: 40
+            pos_hint: {"center_x": 0.5, "top": 1}
+            padding_y: 10
+
+        # ── Rank badge ────────────────────────────────────────────────────────
+        Label:
+            id: rank_label
+            text: "Cabin Boy"
+            font_size: 13
+            bold: True
+            color: 0.55, 0.28, 0.04, 1
+            size_hint: None, None
+            size: 120, 26
+            pos_hint: {"right": 0.97, "top": 0.94}
+
+        # ── Haki Level label ──────────────────────────────────────────────────
+        Label:
+            id: level_label
+            text: "Haki Level  0 / 100"
+            font_size: 12
+            color: 0.3, 0.12, 0.01, 1
+            size_hint: None, None
+            size: 200, 22
+            pos_hint: {"center_x": 0.5, "top": 0.87}
+
+        # ── XP progress bar ───────────────────────────────────────────────────
+        ProgressBar:
+            id: xp_bar
+            max: 100
+            value: 0
+            size_hint: 0.7, None
+            height: 14
+            pos_hint: {"center_x": 0.5, "top": 0.855}
+
+        # ── Divider ───────────────────────────────────────────────────────────
+        BoxLayout:
+            size_hint: 0.88, None
+            height: 2
+            pos_hint: {"center_x": 0.5, "top": 0.82}
+            canvas.before:
+                Color:
+                    rgba: 0.55, 0.3, 0.05, 0.5
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # ── "Today's Missions" label ─────────────────────────────────────────
+        Label:
+            text: "Today's Missions"
+            font_size: 17
+            bold: True
+            color: 0.25, 0.09, 0.01, 1
+            size_hint: 0.88, None
+            height: 30
+            pos_hint: {"center_x": 0.5, "top": 0.805}
+            halign: "left"
+            text_size: self.size
+
+        # ── Task list (scrollable) ────────────────────────────────────────────
+        ScrollView:
+            size_hint: 0.88, 0.43
+            pos_hint: {"center_x": 0.5, "top": 0.77}
+            do_scroll_x: False
+
+            GridLayout:
+                id: task_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 8
+                padding: [0, 4, 0, 4]
+
+        # ── Add-task row ──────────────────────────────────────────────────────
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint: 0.88, None
+            height: 44
+            pos_hint: {"center_x": 0.5, "top": 0.305}
+            spacing: 8
+
+            TextInput:
+                id: task_input
+                hint_text: "New mission..."
+                multiline: False
+                font_size: 14
+                size_hint_x: 0.75
+                background_color: 1, 0.98, 0.92, 1
+                foreground_color: 0.15, 0.06, 0, 1
+                on_text_validate: root.add_task()
+
+            Button:
+                text: "Add"
+                size_hint_x: 0.25
+                background_normal: "assets/ui/wood_button.png"
+                background_color: 1, 1, 1, 1
+                color: 1, 1, 1, 1
+                bold: True
+                on_release: root.add_task()
+
+        # ── "Claim Your Bounties!" button ─────────────────────────────────────
+        Button:
+            text: "Claim Your Bounties!"
+            size_hint: 0.72, None
+            height: 48
+            pos_hint: {"center_x": 0.5, "y": 0.03}
+            background_normal: "assets/ui/wood_button.png"
+            background_color: 1, 1, 1, 1
+            color: 1, 0.95, 0.8, 1
+            bold: True
+            font_size: 16
+            on_release: root.manager.current = "widget"
+
+
+# ── Widget / Bounty Summary Screen ───────────────────────────────────────────
+<WidgetScreen>:
+    FloatLayout:
+
+        # ── Parchment background ─────────────────────────────────────────────
+        canvas.before:
+            Color:
+                rgba: 0.957, 0.898, 0.776, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ── Treasure chest image ─────────────────────────────────────────────
+        Image:
+            source: "assets/ui/treasure_chest.png"
+            size_hint: None, None
+            size: 90, 90
+            pos_hint: {"center_x": 0.5, "top": 0.97}
+            allow_stretch: True
+            keep_ratio: True
+
+        # ── Title ─────────────────────────────────────────────────────────────
+        Label:
+            text: "Bounty Board"
+            font_size: 24
+            bold: True
+            color: 0.35, 0.14, 0.02, 1
+            size_hint: 1, None
+            height: 36
+            pos_hint: {"center_x": 0.5, "top": 0.82}
+
+        # ── XP / Rank label ───────────────────────────────────────────────────
+        Label:
+            id: widget_xp_label
+            text: "Total Bounty: 0 XP  |  Cabin Boy"
+            font_size: 14
+            bold: True
+            color: 0.55, 0.28, 0.04, 1
+            size_hint: 1, None
+            height: 28
+            pos_hint: {"center_x": 0.5, "top": 0.77}
+
+        # ── Divider ───────────────────────────────────────────────────────────
+        BoxLayout:
+            size_hint: 0.8, None
+            height: 2
+            pos_hint: {"center_x": 0.5, "top": 0.73}
+            canvas.before:
+                Color:
+                    rgba: 0.55, 0.3, 0.05, 0.5
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # ── "Top 3 Missions" header ───────────────────────────────────────────
+        Label:
+            text: "Top 3 Missions:"
+            font_size: 15
+            bold: True
+            color: 0.25, 0.09, 0.01, 1
+            size_hint: 0.8, None
+            height: 28
+            pos_hint: {"center_x": 0.5, "top": 0.71}
+            halign: "left"
+            text_size: self.size
+
+        # ── Top-3 task list ───────────────────────────────────────────────────
+        GridLayout:
+            id: widget_task_list
+            cols: 1
+            size_hint: 0.8, None
+            height: self.minimum_height
+            pos_hint: {"center_x": 0.5, "top": 0.675}
+            spacing: 6
+
+        # ── Back button ───────────────────────────────────────────────────────
+        Button:
+            text: "Back to Missions"
+            size_hint: 0.6, None
+            height: 46
+            pos_hint: {"center_x": 0.5, "y": 0.05}
+            background_normal: "assets/ui/wood_button.png"
+            background_color: 1, 1, 1, 1
+            color: 1, 0.95, 0.8, 1
+            bold: True
+            font_size: 15
+            on_release: root.manager.current = "home"
